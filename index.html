@@ -1,0 +1,2497 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+    
+    <script src="scripts/latest.js" data-utmify-prevent-xcod-sck="" data-utmify-prevent-subids="" async="" defer=""></script>
+
+<script>
+  window.pixelId = "691e5de5c0846a163df83228";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+  document.head.appendChild(a);
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calistenia Sexy</title>
+    
+   <!-- Meta Pixel - standard (en_US) + eventID + VC50 + InitiateCheckout -->
+<script>
+(function(){
+  'use strict';
+
+  // >>> CHANGE HERE <<<
+  var PIXEL_ID = '1278818016573969';
+  // >>> END <<<
+
+  if (window.__FBPX__) return; window.__FBPX__ = 1;
+
+  // Loader padrão (en_US)
+  (function(f,b,e,v,n,t,s){
+    if(f.fbq) return;
+    n=f.fbq=function(){ n.callMethod ? n.callMethod.apply(n,arguments) : n.queue.push(arguments); };
+    if(!f._fbq) f._fbq=n; n.push=n; n.loaded=!0; n.version='2.0'; n.queue=[];
+    t=b.createElement(e); t.async=!0; t.src=v;
+    s=b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t,s);
+  })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+
+  // Helpers
+  function id(p){ return (p||'ev')+'_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10); }
+
+  // ViewContent 50%: lê uma das três fontes de progresso (sem alterar DOM)
+  var vcFired = false, vcTimer = null;
+  function readPct(){
+    var pf = document.getElementById('progressFill');
+    if (pf){
+      var w = (pf.style && pf.style.width) ? parseFloat(pf.style.width) : NaN;
+      if (!isNaN(w)) return Math.max(0, Math.min(100, w));
+    }
+    try{
+      if (typeof window.currentScreen==='number' && typeof window.totalScreens==='number' && window.totalScreens>0){
+        return (window.currentScreen/window.totalScreens)*100;
+      }
+    }catch(_){}
+    var dqp = document.querySelector('[data-quiz-progress]');
+    if (dqp){
+      var v = +(dqp.getAttribute('data-quiz-progress')||0);
+      return Math.max(0, Math.min(100, v));
+    }
+    return 0;
+  }
+  function checkVC50(){
+    if (vcFired) return;
+    if (readPct() >= 50){
+      vcFired = true;
+      try { fbq('track','ViewContent',{content_name:'Quiz'},{eventID: id('vc50')}); } catch(_){}
+      if (vcTimer){ clearInterval(vcTimer); vcTimer=null; }
+      window.removeEventListener('scroll', onScroll, true);
+      window.removeEventListener('resize', onScroll, true);
+    }
+  }
+  function onScroll(){ if (!vcFired) checkVC50(); }
+
+  // InitiateCheckout via seletor (sem depender de URL)
+  var CHECKOUT_SELECTOR = '.checkout-btn, [data-initiate-checkout]';
+  var icLatch = false;
+  function trackIC(){
+    if (icLatch) return; icLatch = true;
+    try { fbq('track','InitiateCheckout',{}, {eventID: id('ic')}); } catch(_){}
+    setTimeout(function(){ icLatch=false; }, 800);
+  }
+  document.addEventListener('click', function(e){
+    try{
+      var el = e.target && e.target.closest && e.target.closest(CHECKOUT_SELECTOR);
+      if (el) trackIC();
+    }catch(_){}
+  }, true);
+
+  // Boot assim que o fbq estiver pronto (colando no <head>)
+  var tries = 0, iv = setInterval(function(){
+    tries++;
+    if (typeof fbq === 'function'){
+      clearInterval(iv);
+      try{
+        fbq('set','autoConfig','false', 1278818016573969);
+        fbq('init', 1278818016573969);
+        fbq('track','PageView',{}, {eventID: id('pv')});
+      }catch(_){}
+      vcTimer = setInterval(checkVC50, 1000);
+      window.addEventListener('scroll', onScroll, true);
+      window.addEventListener('resize', onScroll, true);
+      checkVC50();
+    } else if (tries > 40){ // ~10s fail-safe
+      clearInterval(iv);
+    }
+  }, 250);
+})();
+</script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            text-align: center;
+            padding: 25px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .logo {
+            width: 140px;
+            height: auto;
+            filter: brightness(0) invert(1);
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: rgba(102, 126, 234, 0.1);
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+        }
+
+        .screen {
+            display: none;
+            padding: 30px 20px;
+            min-height: calc(100vh - 150px);
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .intro-screen {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .intro-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 24px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .intro-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            margin: 20px auto;
+            background: #f8f9fa;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .attention-text {
+            margin: 25px 0;
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 16px;
+            border-left: 4px solid #667eea;
+        }
+
+        .attention-text strong {
+            color: #667eea;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            max-width: 320px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        .question-title {
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 15px;
+            color: #2d3748;
+            line-height: 1.4;
+        }
+
+        .question-subtitle {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .question-description {
+            text-align: center;
+            color: #718096;
+            margin: 20px 0;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .options-container {
+            margin: 30px 0;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin: 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .option-content {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .option-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            margin-right: 15px;
+            background: #f7fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid #e2e8f0;
+        }
+
+        .option-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .option-text {
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 15px;
+        }
+
+        .option-description {
+            font-size: 13px;
+            color: #718096;
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+
+        .arrow {
+            color: #cbd5e0;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover .arrow {
+            color: #667eea;
+            transform: translateX(4px);
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 18px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            font-size: 16px;
+            margin: 25px 0;
+            outline: none;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .name-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .privacy-text {
+            font-size: 13px;
+            color: #718096;
+            text-align: center;
+            margin: 20px 0;
+            line-height: 1.6;
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .continue-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .continue-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(102, 126, 234, 0.4);
+        }
+
+        .continue-button:disabled {
+            background: linear-gradient(135deg, #cbd5e0 0%, #a0aec0 100%);
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .emoji {
+            font-size: 28px;
+            margin-right: 15px;
+        }
+
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin: 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .checkbox-option:hover {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+
+        .checkbox-option.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #cbd5e0;
+            border-radius: 6px;
+            margin-left: auto;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox.checked {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: #667eea;
+        }
+
+        .checkbox.checked::after {
+            content: '✓';
+            color: white;
+            position: absolute;
+            top: -2px;
+            left: 4px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .testimonials-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 16px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .testimonial-images {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-image {
+            flex: 1;
+            height: 220px;
+            background: #f7fafc;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        .image-label {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .testimonial-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #4a5568;
+            margin-top: 15px;
+        }
+
+        .slider-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .unit-selector {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 8px;
+        }
+
+        .unit-button {
+            background: white;
+            border: 2px solid #e2e8f0;
+            padding: 10px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .unit-button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .value-display {
+            font-size: 56px;
+            font-weight: 800;
+            margin: 30px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slider-track {
+            position: relative;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            margin: 40px 20px;
+        }
+
+        .slider-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            transition: width 0.1s ease;
+        }
+
+        .slider-thumb {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            background: white;
+            border: 4px solid #667eea;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        .slider-thumb:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 20px;
+            font-size: 13px;
+            color: #718096;
+            font-weight: 600;
+        }
+
+        .slider-instruction {
+            text-align: center;
+            color: #a0aec0;
+            font-size: 13px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        .slider-note {
+            text-align: center;
+            color: #4a5568;
+            font-size: 14px;
+            margin: 25px 0;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .loading-screen {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .loading-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 35px;
+            color: #2d3748;
+            line-height: 1.4;
+        }
+
+        .loading-title .highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .loading-progress {
+            margin: 35px 0;
+        }
+
+        .loading-bar {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .loading-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+        }
+
+        .loading-percentage {
+            text-align: right;
+            font-size: 15px;
+            color: #4a5568;
+            font-weight: 700;
+        }
+
+        .loading-image {
+            width: 100%;
+            max-width: 360px;
+            height: 320px;
+            background: #f7fafc;
+            border-radius: 20px;
+            margin: 25px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .loading-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .alert-screen {
+            padding: 20px;
+        }
+
+        .alert-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .alert-icon {
+            color: #667eea;
+            font-size: 24px;
+            margin-right: 5px;
+        }
+
+        .alert-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .alert-subtitle {
+            font-size: 15px;
+            color: #4a5568;
+            font-weight: 600;
+        }
+
+        .imc-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 1px solid #e2e8f0;
+        }
+
+        .imc-title {
+            font-size: 17px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2d3748;
+        }
+        
+        .imc-visual-scale {
+            position: relative;
+            width: 100%;
+            height: 24px;
+            background: #e2e8f0;
+            border-radius: 12px;
+            display: flex;
+            overflow: hidden;
+            margin: 25px 0;
+        }
+
+        .imc-bar {
+            height: 100%;
+        }
+
+        .imc-bar.underweight { background-color: #38b2ac; width: 15%; }
+        .imc-bar.normal { background-color: #667eea; width: 30%; }
+        .imc-bar.overweight { background-color: #ed8936; width: 20%; }
+        .imc-bar.obesity { background-color: #f56565; width: 35%; }
+        
+        .imc-pointer {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 14px solid #2d3748;
+            transition: left 0.5s ease;
+        }
+
+        .imc-pointer-label {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2d3748;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: left 0.5s ease;
+        }
+
+        .imc-labels-container {
+            display: flex;
+            justify-content: space-around;
+            font-size: 11px;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .imc-label {
+            font-weight: 700;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+            color: #4a5568;
+        }
+
+        .imc-label.active {
+            opacity: 1;
+            font-size: 13px;
+            color: #667eea;
+        }
+
+        .alert-list {
+            margin: 25px 0;
+        }
+
+        .alert-item {
+            margin: 18px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #4a5568;
+        }
+
+        .alert-item::before {
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 18px;
+        }
+
+        .alert-item strong {
+            color: #2d3748;
+        }
+
+        .comparison-screen {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .comparison-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #2d3748;
+            line-height: 1.4;
+        }
+
+        .comparison-images {
+            display: flex;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .comparison-image {
+            flex: 1;
+            height: 260px;
+            background: #f7fafc;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+
+        .comparison-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .comparison-label {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .health-metrics {
+            margin: 35px 0;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 18px 0;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        .metric-bars {
+            display: flex;
+            gap: 20px;
+            flex: 1;
+            margin: 0 20px;
+        }
+
+        .metric-bar {
+            height: 10px;
+            border-radius: 5px;
+            flex: 1;
+        }
+
+        .metric-bar.before {
+            background: #f56565;
+        }
+
+        .metric-bar.after {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .plan-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 35px 0;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+        }
+
+        .plan-title {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .plan-description {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #4a5568;
+            margin-bottom: 20px;
+        }
+
+        .plan-includes {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .plan-includes h4 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .plan-includes ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .plan-includes li {
+            margin: 12px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #4a5568;
+        }
+
+        .plan-includes li::before {
+            content: '•';
+            color: #667eea;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 20px;
+        }
+
+        .bonus-section {
+            margin: 35px 0;
+        }
+
+        .bonus-title {
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 25px;
+            color: #2d3748;
+            line-height: 1.4;
+        }
+
+        .bonus-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 18px 0;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .bonus-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            margin-right: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .bonus-content h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .bonus-content p {
+            font-size: 13px;
+            opacity: 0.95;
+            line-height: 1.5;
+        }
+
+        .offer-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .offer-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px;
+            border-radius: 16px;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
+        }
+
+        .offer-list {
+            text-align: left;
+            margin: 25px 0;
+        }
+
+        .offer-item {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .offer-check {
+            color: #667eea;
+            font-size: 22px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .bonus-highlight {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border: 2px dashed #667eea;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .price-section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: center;
+            border: 3px solid #667eea;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.2);
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #a0aec0;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .current-price {
+            font-size: 52px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 12px 0;
+        }
+
+        .price-note {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            margin-top: 18px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .guarantee-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .testimonial-final {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 25px 0;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .flavinha-image {
+            width: 100%;
+            max-width: 320px;
+            height: 220px;
+            background: #f7fafc;
+            border-radius: 20px;
+            margin: 25px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .flavinha-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .result-images {
+            width: 100%;
+            max-width: 420px;
+            margin: 25px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .result-images img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .process-diagram {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .process-diagram img {
+            width: 100%;
+            max-width: 320px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .question-title {
+                font-size: 20px;
+            }
+            
+            .intro-title {
+                font-size: 22px;
+            }
+
+            .comparison-images {
+                flex-direction: column;
+            }
+
+            .comparison-image {
+                height: 220px;
+            }
+
+            .value-display {
+                font-size: 48px;
+            }
+
+            .current-price {
+                font-size: 44px;
+            }
+        }
+        <style id="tema-minimo-feminino">
+  /* 1) FUNDO GERAL DA PÁGINA (body) */
+  body{
+    background: linear-gradient(135deg, #ffe1ec 0%, #f3e7ff 100%) !important; /* rosa suave -> lavanda suave */
+  }
+
+  /* 2) PRIMEIRA DOBRA (header e tela inicial) */
+  .header{
+    background: linear-gradient(135deg, #ff5fa2 0%, #b96bff 100%) !important; /* rosa -> lavanda */
+  }
+  /* Se quiser um cartão/área de destaque na 1ª dobra, pinte o "attention box" */
+  #screen1 .attention-text{
+    background: #fff5f9 !important;           /* leve rosé */
+    border-left-color: #ff5fa2 !important;    /* acento rosa */
+  }
+  /* Opcional: dar um glow levinho na imagem da primeira dobra */
+  #screen1 .product-image{
+    box-shadow: 0 12px 36px rgba(255,95,162,.18) !important;
+  }
+
+  /* 3) BOTÕES (CTA e continuar) */
+  .cta-button,
+  .continue-button{
+    background: linear-gradient(135deg, #ff5fa2 0%, #b96bff 100%) !important;
+    box-shadow: 0 10px 28px rgba(255,95,162,.28) !important;
+    /* Não alterar cor do texto! (sem color:) */
+    /* Não usar -webkit-text-fill-color */
+  }
+  .cta-button:hover,
+  .continue-button:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px rgba(255,95,162,.34) !important;
+  }
+  .cta-button:active,
+  .continue-button:active{
+    transform: translateY(0);
+  }
+
+  /* 4) NÃO TOCAR NO RESTO — mas alguns componentes usam “fills” azuis.
+        Se quiser o slider e a barra de progresso combinando, ative abaixo.
+        (Se não quiser, apague essas 3 regras) */
+  .progress-fill{ background: linear-gradient(90deg, #ff5fa2 0%, #b96bff 100%) !important; }
+  .slider-fill{   background: linear-gradient(90deg, #ff5fa2 0%, #b96bff 100%) !important; }
+  .slider-thumb{  border-color:#ff5fa2 !important; box-shadow:0 4px 12px rgba(255,95,162,.35) !important; }
+</style>
+<style id="fix-body-bg-final">
+  html, body {
+    background: linear-gradient(135deg, #ffe1ec 0%, #f3e7ff 100%) !important; /* rosa suave -> lavanda suave */
+  }
+</style>
+
+
+    
+</head>
+<body>
+ 
+    <div class="container">
+        <div class="header">
+            <img src="https://desafiosecar.site/images/logosexy" alt="Calistenia Venus" class="logo">
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+
+        <!-- Screen 1: Intro -->
+        <div class="screen active intro-screen" id="screen1">
+            <div class="product-image">
+                <img src="https://desafiosecar.site/images/capainicilsexy" alt="Programa Calistenia Venus">
+            </div>
+            
+            <div class="attention-text">
+                <strong>Atenção:</strong> oferecemos apenas <strong>uma análise de perfil por pessoa</strong>.<br>
+                Se você sair, perderá a sua vez. Aproveite essa <strong>oportunidade exclusiva!</strong>
+            </div>
+            <button class="cta-button" onclick="nextScreen()">FAZER ANÁLISE GRÁTIS</button>
+        </div>
+        
+        <!-- Screen 2: Introduction -->
+        <div class="screen" id="screen2">
+            <div class="question-title"> <span class="question-subtitle">Mais de 960 mil</span> É o numero de mulheres que nós já ajudamos <span class="question-subtitle">através desse teste</span></div>
+            <div class="question-description">
+               Método de treino com o peso do corpo, 100% seguro e natural, que tonifica seus músculos, acelera o metabolismo e te faz perder peso de forma rápida e definitiva. Sem mensalidades de academia, sem equipamentos caros e no seu próprio ritmo.
+            </div>
+            <div class="process-diagram">
+                <img src="https://desafiosecar.site/images/noticiacalistenia" alt="Diagrama do Processo de Treino">
+            </div>
+            <div class="question-description">
+                Você será a próxima a experimentar o nosso plano de treino personalizado de calistenia em casa, com exercícios específicos pro seu tipo de corpo! 
+                <br>👇 Está pronta para isso? 👇<br>
+            </div>
+            <button class="continue-button" onclick="nextScreen()">Continuar</button>
+        </div>
+
+        <!-- Screen 3: Weight Loss Goal -->
+        <div class="screen" id="screen3">
+            <div class="question-title">Quantos quilos você</div>
+            <div class="question-subtitle">deseja perder?</div>
+            <div class="question-description">
+                O método Calistenia Sexy ajuda a eliminar gordura de forma acelerada.
+            </div>
+            <div class="options-container">
+                <div class="option" onclick="selectOption(this, 'weight', 'ate-5kg')">
+                    <div class="option-content">
+                        <span class="option-text">Até 5kg</span>
+                    </div>
+                    <span class="arrow">›</span>
+                </div>
+                <div class="option" onclick="selectOption(this, 'weight', '6-10kg')">
+                    <div class="option-content">
+                        <span class="option-text">De 6 a 10 kg</span>
+                    </div>
+                    <span class="arrow">›</span>
+                </div>
+                <div class="option" onclick="selectOption(this, 'weight', '11-15kg')">
+                    <div class="option-content">
+                        <span class="option-text">De 11 a 15 kg</span>
+                    </div>
+                    <span class="arrow">›</span>
+                </div>
+                <div class="option" onclick="selectOption(this, 'weight', '16-20kg')">
+                    <div class="option-content">
+                        <span class="option-text">De 16 a 20 kg</span>
+                    </div>
+                    <span class="arrow">›</span>
+                </div>
+                <div class="option" onclick="selectOption(this, 'weight', 'mais-20kg')">
+                    <div class="option-content">
+                        <span class="option-text">Mais de 20 kg</span>
+                    </div>
+                    <span class="arrow">›</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Screen 4: Calistenia Experience -->
+        <div class="screen" id="screen4">
+            <div class="question-title">Você já tentou treinos de calistenia antes?</div>
+            <div class="question-description">
+                Queremos personalizar sua experiência de acordo com seu nível.
+            </div>
+            <div class="options-container">
+                <div class="option" onclick="selectOption(this, 'experience', 'ainda-nao')">
+                    <div class="option-content">
+                        <span class="option-text">Ainda Não</span>
+                    </div>
+                    <span class="arrow">›</span>
+                </div>
+                <div class="option" onclick="selectOption(this, 'experience', 'ja-quero-conhecer')">
+                    <div class="option-content">
+                        <span class="option-text">Já, quero conhecer</span>
+                    </div>
+                    <span class="arrow">›</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 5: Program Benefits -->
+        <div class="screen" id="screen5">
+            <div class="question-title"> <span class="question-subtitle">Você vai arrasar! Nosso programa de calistenia é uma opção de fitness fácil e eficaz para todos os níveis.</span> Você irá secar a barriga, perder TODA a gordura, eliminar celulites, levantar o bumbum e entrar em forma sem usar equipamentos e em casa, <span class="question-subtitle">fazendo exercícios específicos para seu tipo de corpo.</span></div>
+            <div class="process-diagram">
+                <img src="https://desafiosecar.site/images/treinovenus" alt="Diagrama do Processo de Treino">
+            </div>
+            <button class="continue-button" onclick="nextScreen()">Continuar</button>
+        </div>
+
+        <!-- Screen 6: Body Type -->
+        <div class="screen" id="screen6">
+            <div class="question-title">Como você classificaria seu <span class="question-subtitle">corpo hoje?</span></div>
+            <div class="options-container">
+                <div class="option" onclick="selectOption(this, 'bodyType', 'regular')">
+                    <div class="option-content">
+                        <div class="option-image">
+                            <img src="https://emagrecasemdieta.site/images/regular" alt="Corpo Regular">
+                        </div>
+                        <span class="option-text">Regular</span>
+                    </div>
+                </div>
+                <div class="option" onclick="selectOption(this, 'bodyType', 'flacido')">
+                    <div class="option-content">
+                        <div class="option-image">
+                            <img src="https://emagrecasemdieta.site/images/flacido" alt="Corpo Flácido">
+                        </div>
+                        <span class="option-text">Flácido</span>
+                    </div>
+                </div>
+                <div class="option" onclick="selectOption(this, 'bodyType', 'sobrepeso')">
+                    <div class="option-content">
+                        <div class="option-image">
+                            <img src="https://emagrecasemdieta.site/images/sobrepeso" alt="Corpo Sobrepeso">
+                        </div>
+                        <span class="option-text">Sobrepeso</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 7: Body Area Focus -->
+        <div class="screen" id="screen7">
+            <div class="question-title">Em qual área do seu corpo você gostaria de <span class="question-subtitle">definir mais?</span></div>
+            <div class="options-container">
+                <div class="option" onclick="selectOption(this, 'bodyArea', 'culotes')">
+                    <div class="option-content">
+                        <span class="option-text">Região dos Culotes</span>
+                    </div>
+                    <span class="arrow">›</span>
+                </div>
+                <div class="option" onclick="selectOption(this, 'bodyArea', 'coxas')">
+                    <div class="option-content">
+                        <span class="option-text">Região das Coxas</span>
+                    </div>
+                    <span class="arrow">›</span>
+                </div>
+                <div class="option" onclick="selectOption(this, 'bodyArea', 'abdomen')">
+                    <div class="option-content">
+                        <span class="option-text">Região do Abdômen (barriga)</span>
+                    </div>
+                    <span class="arrow">›</span>
+                </div>
+                <div class="option" onclick="selectOption(this, 'bodyArea', 'gluteos')">
+                    <div class="option-content">
+                        <span class="option-text">Região dos Glúteos</span>
+                    </div>
+                    <span class="arrow">›</span>
+                </div>
+                <div class="option" onclick="selectOption(this, 'bodyArea', 'bracos')">
+                    <div class="option-content">
+                        <span class="option-text">Região dos Braços</span>
+                    </div>
+                    <span class="arrow">›</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 8: Name Input -->
+        <div class="screen" id="screen8">
+            <div class="question-title">Qual seu nome?</div>
+            <input type="text" class="name-input" id="nameInput" placeholder="Digite seu nome">
+            <div class="privacy-text">
+                Para montar seu plano de treinos personalizado, precisamos do seu nome. Fique tranquila, seus dados estão protegidos 🔒
+            </div>
+            <button class="continue-button" onclick="nextScreen()" disabled="" id="nameButton">Continuar</button>
+        </div>
+
+        <!-- Screen 9: Weight Impact -->
+        <div class="screen" id="screen9">
+            <div class="question-title"><span id="userName">Nome</span>, me diga como o seu peso <span class="question-subtitle">impacta sua vida?</span></div>
+            <div class="options-container">
+                <div class="option" onclick="selectOption(this, 'weightImpact', 'fotos')">
+                    <div class="option-content">
+                        <span class="emoji">📷</span>
+                        <span class="option-text">Evito tirar fotos porque tenho vergonha</span>
+                    </div>
+                </div>
+                <div class="option" onclick="selectOption(this, 'weightImpact', 'parceiro')">
+                    <div class="option-content">
+                        <span class="emoji">💔</span>
+                        <span class="option-text">Meu parceiro não me olha mais com desejo como antes</span>
+                    </div>
+                </div>
+                <div class="option" onclick="selectOption(this, 'weightImpact', 'social')">
+                    <div class="option-content">
+                        <span class="emoji">😔</span>
+                        <span class="option-text">Evito encontros sociais porque não me sinto bem comigo mesma</span>
+                    </div>
+                </div>
+                <div class="option" onclick="selectOption(this, 'weightImpact', 'nenhuma')">
+                    <div class="option-content">
+                        <span class="emoji">👋</span>
+                        <span class="option-text">Nenhuma das opções</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 10: Happiness Question -->
+        <div class="screen" id="screen10">
+            <div class="question-title">Você está realmente <span class="question-subtitle">feliz</span> com sua aparência?</div>
+            <div class="options-container">
+                <div class="option" onclick="selectOption(this, 'happiness', 'nao-acima-peso')">
+                    <div class="option-content">
+                        <span class="emoji">😤</span>
+                        <span class="option-text">Não, porque me sinto acima do peso</span>
+                    </div>
+                </div>
+                <div class="option" onclick="selectOption(this, 'happiness', 'sim-melhorar-saude')">
+                    <div class="option-content">
+                        <span class="emoji">💪</span>
+                        <span class="option-text">Sim, mas sei que posso melhorar minha saúde</span>
+                    </div>
+                </div>
+                <div class="option" onclick="selectOption(this, 'happiness', 'nao-perder-peso')">
+                    <div class="option-content">
+                        <span class="emoji">😔</span>
+                        <span class="option-text">Não, gostaria de perder peso para melhorar meu bem estar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 11: Obstacles -->
+        <div class="screen" id="screen11">
+            <div class="question-title">O que mais te <span class="question-subtitle">impede</span> de entrar em forma?</div>
+            <div class="options-container">
+                <div class="option" onclick="selectOption(this, 'obstacles', 'tempo')">
+                    <div class="option-content">
+                        <span class="emoji">⏰</span>
+                        <div>
+                            <div class="option-text">Falta de tempo</div>
+                            <div class="option-description">Rotina agitada, sem tempo para academia.</div>
+                        </div>
+                    </div>
+                    <span class="arrow">›</span>
+                </div>
+                <div class="option" onclick="selectOption(this, 'obstacles', 'autocontrole')">
+                    <div class="option-content">
+                        <span class="emoji">😅</span>
+                        <div>
+                            <div class="option-text">Falta de motivação</div>
+                            <div class="option-description">Dificuldade em manter a consistência nos treinos.</div>
+                        </div>
+                    </div>
+                    <span class="arrow">›</span>
+                </div>
+                <div class="option" onclick="selectOption(this, 'obstacles', 'financeiro')">
+                    <div class="option-content">
+                        <span class="emoji">💰</span>
+                        <div>
+                            <div class="option-text">Financeiro</div>
+                            <div class="option-description">Achar que precisa de academias caras ou equipamentos.</div>
+                        </div>
+                    </div>
+                    <span class="arrow">›</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 12: Benefits Selection -->
+        <div class="screen" id="screen12">
+            <div class="question-title"><span class="question-subtitle">Quais desses benefícios</span> você gostaria de ter?</div>
+            <div class="question-description">
+                👉 Vamos personalizar seu plano de treinos para maximizar os resultados.
+            </div>
+            <div class="options-container">
+                <div class="checkbox-option" onclick="toggleCheckbox(this, 'emagrecer')">
+                    <div class="option-content">
+                        <span style="margin-right: 15px;">➡️</span>
+                        <span class="option-text">Emagrecer sem esforço e sem efeito sanfona</span>
+                    </div>
+                    <div class="checkbox"></div>
+                </div>
+                <div class="checkbox-option" onclick="toggleCheckbox(this, 'sono')">
+                    <div class="option-content">
+                        <span style="margin-right: 15px;">➡️</span>
+                        <span class="option-text">Sono mais profundo e reparador</span>
+                    </div>
+                    <div class="checkbox"></div>
+                </div>
+                <div class="checkbox-option" onclick="toggleCheckbox(this, 'energia')">
+                    <div class="option-content">
+                        <span style="margin-right: 15px;">➡️</span>
+                        <span class="option-text">Mais energia e disposição ao longo do dia</span>
+                    </div>
+                    <div class="checkbox"></div>
+                </div>
+                <div class="checkbox-option" onclick="toggleCheckbox(this, 'autoestima')">
+                    <div class="option-content">
+                        <span style="margin-right: 15px;">➡️</span>
+                        <span class="option-text">Aumento da autoestima e confiança</span>
+                    </div>
+                    <div class="checkbox"></div>
+                </div>
+                <div class="checkbox-option" onclick="toggleCheckbox(this, 'estresse')">
+                    <div class="option-content">
+                        <span style="margin-right: 15px;">➡️</span>
+                        <span class="option-text">Redução do estresse e ansiedade</span>
+                    </div>
+                    <div class="checkbox"></div>
+                </div>
+            </div>
+            <button class="continue-button" onclick="nextScreen()" disabled="" id="benefitsButton">Continuar</button>
+        </div>
+
+        <!-- Screen 13: Method Introduction -->
+        <div class="screen" id="screen13">
+            <div class="question-title">O <span class="question-subtitle">Calistenia Sexy</span> Que Está Fazendo Milhares de Mulheres Conquistarem o Corpo dos Sonhos <span class="question-subtitle">Sem Precisar Sair de Casa!</span></div>
+            <div class="question-description">
+                Descubra o método de treino com o peso do corpo, 100% seguro e natural, que tonifica seus músculos, acelera o metabolismo e te faz perder peso de forma rápida e definitiva. Sem mensalidades de academia, sem equipamentos caros e no seu próprio ritmo.
+            </div>
+            <div class="process-diagram">
+                <img src="https://desafiosecar.site/images/comofuncionasexy" alt="Diagrama do Processo de Treino">
+            </div>
+            <div class="question-description">
+                O método Calistenia Sexy funciona porque transforma seu corpo em uma máquina de queimar gordura, aumentando sua massa muscular e acelerando seu metabolismo para queimar calorias até mesmo em repouso.
+            </div>
+            <button class="continue-button" onclick="nextScreen()">Continuar</button>
+        </div>
+
+        <!-- Screen 14: Testimonials -->
+        <div class="screen" id="screen14">
+            <div class="testimonials-header">
+                <div class="testimonials-title">🔥 Histórias Reais de Transformação!</div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-images">
+                    <div class="testimonial-image">
+                        <img src="https://emagrecasemdieta.site/images/3" alt="Fernanda Antes">
+                        <div class="image-label">ANTES</div>
+                    </div>
+                </div>
+                <div class="testimonial-text">
+                    Eu já tinha tentado de tudo para emagrecer, mas nada funcionava. Depois de começar o programa Calistenia Sexy, perdi 11kg sem mudar radicalmente minha alimentação. Agora me sinto mais confiante e energizada. Obrigada por mudar minha vida! "Fernanda Oliveira - Belo Alegre - RS"
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-images">
+                    <div class="testimonial-image">
+                        <img src="pics/f1.webp" alt="Karoline Antes">
+                        <div class="image-label">ANTES</div>
+                    </div>
+                </div>
+                <div class="testimonial-text">
+                    Gente, eu nunca conseguia emagrecer e odiava academia. Parecia impossível, mas o Calistenia Sexy mudou tudo. Não sinto mais preguiça de treinar. Tudo que eu tentava não dava certo, mas isso aqui funcionou. Foi só seguir o passo a passo certinho que deu certo. 8kg em apenas 30 dias! "Karoline Santos - São Paulo - SP"
+                </div>
+            </div>
+
+            <button class="continue-button" onclick="nextScreen()">Continuar</button>
+        </div>
+
+        <!-- Screen 15: Current Weight -->
+        <div class="screen" id="screen15">
+            <div class="question-title">Qual é o seu <span class="question-subtitle">peso atual?</span></div>
+            <div class="question-description">
+                Estamos quase lá! Vamos personalizar seu plano de treinos de acordo com seu corpo.
+            </div>
+            
+            <div class="slider-container">
+                <div class="unit-selector">
+                    <div class="unit-button active" onclick="switchUnit('kg', this)">kg</div>
+                    <div class="unit-button" onclick="switchUnit('lb', this)">lb</div>
+                </div>
+                
+                <div class="value-display" id="weightValue">70<span style="font-size: 28px;">kg</span></div>
+                
+                <div class="slider-track" id="weightSlider">
+                    <div class="slider-fill" style="width: 27.27%"></div>
+                    <div class="slider-thumb" style="left: calc(27.27% - 14px)" onmousedown="startDrag(event, 'weight')" ontouchstart="startDrag(event, 'weight')"></div>
+                </div>
+                
+                <div class="slider-labels">
+                    <span>40</span>
+                    <span>95</span>
+                    <span>150</span>
+                </div>
+                
+                <div class="slider-instruction">Arraste para ajustar</div>
+                
+                <div class="slider-note">
+                    Baseado nisso, ajustaremos a intensidade ideal para os melhores resultados!
+                </div>
+            </div>
+            
+            <button class="continue-button" onclick="nextScreen()">Continuar</button>
+        </div>
+
+        <!-- Screen 16: Height -->
+        <div class="screen" id="screen16">
+            <div class="question-title">Qual é a <span class="question-subtitle">sua altura?</span></div>
+            <div class="question-description">
+                Isso nos ajudará a calcular os melhores exercícios para seu corpo.
+            </div>
+            
+            <div class="slider-container">
+                <div class="unit-selector">
+                    <div class="unit-button active" onclick="switchHeightUnit('cm', this)">cm</div>
+                    <div class="unit-button" onclick="switchHeightUnit('pol', this)">pol</div>
+                </div>
+                
+                <div class="value-display" id="heightValue">170<span style="font-size: 28px;">cm</span></div>
+                
+                <div class="slider-track" id="heightSlider">
+                    <div class="slider-fill" style="width: 42.85%"></div>
+                    <div class="slider-thumb" style="left: calc(42.85% - 14px)" onmousedown="startDrag(event, 'height')" ontouchstart="startDrag(event, 'height')"></div>
+                </div>
+                
+                <div class="slider-labels">
+                    <span>140</span>
+                    <span>175</span>
+                    <span>210</span>
+                </div>
+                
+                <div class="slider-instruction">Arraste para ajustar</div>
+            </div>
+            
+            <button class="continue-button" onclick="nextScreen()">Continuar</button>
+        </div>
+
+        <!-- Screen 17: Goal Weight -->
+        <div class="screen" id="screen17">
+            <div class="question-title">Qual é o <span class="question-subtitle">seu objetivo</span> de peso (desejado)?</div>
+            <div class="question-description">
+                Isso nos ajudará a personalizar um plano especificamente para você.
+            </div>
+            
+            <div class="slider-container">
+                <div class="unit-selector">
+                    <div class="unit-button active" onclick="switchGoalUnit('kg', this)">kg</div>
+                    <div class="unit-button" onclick="switchGoalUnit('lb', this)">lb</div>
+                </div>
+                
+                <div class="value-display" id="goalValue">60<span style="font-size: 28px;">kg</span></div>
+                
+                <div class="slider-track" id="goalSlider">
+                    <div class="slider-fill" style="width: 29.41%"></div>
+                    <div class="slider-thumb" style="left: calc(29.41% - 14px)" onmousedown="startDrag(event, 'goal')" ontouchstart="startDrag(event, 'goal')"></div>
+                </div>
+                
+                <div class="slider-labels">
+                    <span>35</span>
+                    <span>77</span>
+                    <span>120</span>
+                </div>
+                
+                <div class="slider-instruction">Arraste para ajustar</div>
+                
+                <div class="slider-note">
+                    Baseado nisso, ajustaremos as metas ideais para os melhores resultados!
+                </div>
+            </div>
+            
+            <button class="continue-button" onclick="nextScreen()">Continuar</button>
+        </div>
+
+        <!-- Screen 18: Water Intake -->
+        <div class="screen" id="screen18">
+            <div class="question-title">Quantos copos de <span class="question-subtitle">água</span> você bebe por dia?</div>
+            <div class="question-description">
+                Seu nível de hidratação também influencia na sua perda de peso e performance.
+            </div>
+            <div class="options-container">
+                <div class="option" onclick="selectOption(this, 'water', 'cafe-cha')">
+                    <div class="option-content">
+                        <span class="emoji">☕</span>
+                        <span class="option-text">Bebo apenas café ou chá</span>
+                    </div>
+                </div>
+                <div class="option" onclick="selectOption(this, 'water', '1-2-copos')">
+                    <div class="option-content">
+                        <span class="emoji">💧</span>
+                        <span class="option-text">1-2 copos por dia</span>
+                    </div>
+                </div>
+                <div class="option" onclick="selectOption(this, 'water', '2-6-copos')">
+                    <div class="option-content">
+                        <span class="emoji">💧</span>
+                        <span class="option-text">2-6 copos por dia</span>
+                    </div>
+                </div>
+                <div class="option" onclick="selectOption(this, 'water', 'mais-6-copos')">
+                    <div class="option-content">
+                        <span class="emoji">💧</span>
+                        <span class="option-text">Mais de 6 copos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 19: Loading 1 -->
+        <div class="screen loading-screen" id="screen19">
+            <div class="loading-title">
+                <span class="highlight">Aguarde</span> enquanto preparamos seu plano de treinos...
+            </div>
+            
+            <div class="loading-progress">
+                <div class="loading-bar">
+                    <div class="loading-fill" id="loadingFill1" style="width: 0%"></div>
+                </div>
+                <div class="loading-percentage" id="loadingPercent1">0%</div>
+            </div>
+            
+            <div class="loading-image">
+                <img src="pics/f2.webp" alt="Transformação Loading 1">
+            </div>
+        </div>
+
+        <!-- Screen 20: Loading 2 -->
+        <div class="screen loading-screen" id="screen20">
+            <div class="loading-title">
+                <span class="highlight">Aguarde</span> enquanto personalizamos sua jornada...
+            </div>
+            
+            <div class="loading-progress">
+                <div class="loading-bar">
+                    <div class="loading-fill" id="loadingFill2" style="width: 0%"></div>
+                </div>
+                <div class="loading-percentage" id="loadingPercent2">0%</div>
+            </div>
+            
+            <div class="loading-image">
+                <img src="pics/f3.webp" alt="Transformação Loading 2">
+                <div style="position: absolute; bottom: 20px; left: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 8px 15px; border-radius: 10px; font-weight: bold;">Dia 01</div>
+                <div style="position: absolute; bottom: 20px; right: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 8px 15px; border-radius: 10px; font-weight: bold;">Dia 30</div>
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 8px 15px; border-radius: 10px; font-weight: bold; font-size: 18px;">-12kg</div>
+            </div>
+        </div>
+
+        <!-- Screen 21: Alert/IMC -->
+        <div class="screen alert-screen" id="screen21">
+            <div class="alert-header">
+                <div class="alert-title">
+                    <span class="alert-icon">⚠️</span> ATENÇÃO, <span id="userNameAlert">Nome</span>! Pelas suas respostas, seu corpo tá no modo ACÚMULO DE GORDURA. Se não agir HOJE, essa situação tende a PIORAR.
+                </div>
+                <div class="alert-subtitle">
+                    Seu IMC: <span id="imcValue" style="font-weight: bold;"></span>
+                </div>
+            </div>
+
+            <div class="imc-section">
+                <div class="imc-title">Índice de Massa Corporal (IMC)</div>
+                <div class="imc-visual-scale">
+                    <div class="imc-bar underweight"></div>
+                    <div class="imc-bar normal"></div>
+                    <div class="imc-bar overweight"></div>
+                    <div class="imc-bar obesity"></div>
+                    <div id="imcPointer" class="imc-pointer"></div>
+                    <div id="imcPointerLabel" class="imc-pointer-label">Você</div>
+                </div>
+                <div class="imc-labels-container">
+                    <div id="imcLabelUnderweight" class="imc-label" style="width: 15%;">Abaixo</div>
+                    <div id="imcLabelNormal" class="imc-label" style="width: 30%;">Normal</div>
+                    <div id="imcLabelOverweight" class="imc-label" style="width: 20%;">Sobrepeso</div>
+                    <div id="imcLabelObesity" class="imc-label" style="width: 35%;">Obesidade</div>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); border-radius: 16px; padding: 18px; margin: 20px 0; border-left: 4px solid #667eea;">
+                <p style="font-size: 14px; color: #2d3748; margin: 0; line-height: 1.6;">
+                    <strong>⚠️ Seu metabolismo pode estar se sabotando sem que você perceba!</strong>
+                </p>
+            </div>
+
+            <div style="font-size: 14px; line-height: 1.6; color: #4a5568; margin: 20px 0;">
+                Mesmo estando no peso normal, seu corpo pode estar retendo toxinas de forma mais lenta, dificultando a queima de gordura e deixando você com menos energia.
+            </div>
+
+            <div class="alert-list">
+                <div class="alert-item">
+                    <strong>Alguns sinais de alerta:</strong>
+                </div>
+                <div class="alert-item">
+                    ❌ <strong>Metabolismo lento e dificuldade para emagrecer mesmo comendo pouco</strong>
+                </div>
+                <div class="alert-item">
+                    ❌ <strong>Cansaço constante e sensação de inchaço</strong>
+                </div>
+                <div class="alert-item">
+                    ❌ <strong>Acúmulo de gordura em áreas específicas do corpo, principalmente na barriga</strong>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%); border-radius: 16px; padding: 18px; margin: 20px 0; border-left: 4px solid #667eea;">
+                <p style="font-size: 14px; color: #2d3748; margin: 0; line-height: 1.6;">
+                    <strong>✅ Com o Calistenia Sexy, seu corpo acelera a queima de gordura naturalmente!</strong>
+                </p>
+                <p style="font-size: 14px; color: #2d3748; margin: 8px 0 0 0; line-height: 1.6;">
+                    <strong>✅ A sequência correta de exercícios pode ativar seu metabolismo, reduzir a retenção de líquidos e aumentar sua disposição.</strong>
+                </p>
+            </div>
+
+            <div style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); border-radius: 16px; padding: 18px; margin: 20px 0;">
+                <p style="font-size: 15px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin: 0; font-weight: bold;">
+                    🔥 Descubra agora como o Calistenia Sexy pode transformar seu corpo!
+                </p>
+            </div>
+
+            <div style="text-align: center; margin: 20px 0; font-weight: 700; color: #2d3748;">
+                Veja a transformação da Flavinha!
+            </div>
+
+            <div class="flavinha-image">
+                <img src="pics/f4.webp" alt="Transformação da Flavinha">
+            </div>
+
+            <button class="continue-button" onclick="nextScreen()">Continuar</button>
+        </div>
+
+        <!-- Screen 22: Comparison -->
+        <div class="screen comparison-screen" id="screen22">
+            <div class="comparison-title">
+                <span id="userName2">Nome</span>, você está pronta para <span class="question-subtitle">transformar seu corpo</span> e sua <span class="question-subtitle">saúde?</span>
+            </div>
+
+            <div class="comparison-images">
+                <div class="comparison-image">
+                    <img src="https://desafiosecar.site/images/planovenus" alt="Antes do Calistenia Venus">
+                </div>
+            </div>
+
+            <div class="health-metrics">
+                <div class="metric-row">
+                    <div class="metric-label">Metabolismo</div>
+                    <div class="metric-bars">
+                        <div class="metric-bar before"></div>
+                        <div class="metric-bar after"></div>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 12px; color: #718096; margin-bottom: 15px;">
+                    <span>Lento</span>
+                    <span>Acelerado</span>
+                </div>
+
+                <div class="metric-row">
+                    <div class="metric-label">Nível de estresse</div>
+                    <div class="metric-bars">
+                        <div class="metric-bar before"></div>
+                        <div class="metric-bar after"></div>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 12px; color: #718096; margin-bottom: 15px;">
+                    <span>Alto</span>
+                    <span>Baixo</span>
+                </div>
+
+                <div class="metric-row">
+                    <div class="metric-label">Nível de energia</div>
+                    <div class="metric-bars">
+                        <div class="metric-bar before"></div>
+                        <div class="metric-bar after"></div>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 12px; color: #718096; margin-bottom: 15px;">
+                    <span>Fraco</span>
+                    <span>Forte</span>
+                </div>
+
+                <div class="metric-row">
+                    <div class="metric-label">Riscos de doenças</div>
+                    <div class="metric-bars">
+                        <div class="metric-bar before"></div>
+                        <div class="metric-bar after"></div>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 12px; color: #718096; margin-bottom: 15px;">
+                    <span>Alto</span>
+                    <span>Baixo</span>
+                </div>
+            </div>
+
+            <div class="plan-section">
+                <div class="plan-title">Como funciona o Plano?</div>
+                <div class="plan-description">
+                    Com base nas suas informações pessoais e objetivos, criamos um plano de treinos 100% personalizado para você. Nosso método é desenvolvido para potencializar sua perda de peso em 4 semanas, respeitando seu estilo de vida, suas limitações e sua rotina. Você não precisa se preocupar, nós vamos te guiar em cada exercício.
+                </div>
+                <div class="plan-includes">
+                    <h4>Seu plano inclui:</h4>
+                    <ul>
+                        <li><strong>Acesso ao Método Calistenia Sexy:</strong> Aprenda os movimentos com o peso do corpo da forma mais eficaz e segura para perder peso sem perder músculos ou sentir fome excessiva.</li>
+                        <li><strong>Definição de metas diárias:</strong> para você se manter no caminho certo</li>
+                                             <li><strong> + Bônus Exclusivos</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <button class="continue-button" onclick="nextScreen()">Continuar</button>
+        </div>
+
+        <!-- Screen 23: Bonuses -->
+        <div class="screen" id="screen23">
+            <div class="bonus-section">
+                <div class="bonus-title">
+                    Ao Garantir Seu Acesso ao Calistenia Sexy Hoje, <span class="question-subtitle">Você Recebe Todos os Bônus de Presente!</span>
+                </div>
+
+                <div class="bonus-item">
+                    <div class="bonus-icon">🌿</div>
+                    <div class="bonus-content">
+                        <h4>Potencialize a Queima de Gordura:</h4>
+                        <p>Saiba exatamente o que comer para maximizar os resultados dos treinos.</p>
+                    </div>
+                </div>
+
+                <div class="bonus-item" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="bonus-icon">👩</div>
+                    <div class="bonus-content">
+                        <h4>Desinchar em 7 Dias:</h4>
+                        <p>Aprenda o jeito mais fácil de desinchar e ver grandes resultados no espelho em menos de 7 dias.</p>
+                    </div>
+                </div>
+
+                <div class="bonus-item" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="bonus-icon">👫</div>
+                    <div class="bonus-content">
+                        <h4>Método Bumbum dos Sonhos:</h4>
+                        <p>Descubra o passo a passo definitivo para conquistar o bumbum firme, arredondado e definido usando um método simples, rápido e totalmente iniciante-friendly.</p>
+                    </div>
+                </div>
+
+                <div class="bonus-item" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <div class="bonus-icon">⚡</div>
+                    <div class="bonus-content">
+                        <h4>VITAMINAS FITNESS PARA AUMENTAR O BUMBUM:</h4>
+                        <p>As vitaminas certas podem transformar seu corpo e potencializar seus treinos — e este guia mostra exatamente como.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="continue-button" onclick="nextScreen()">Continuar</button>
+        </div>
+
+        <!-- Screen 24: Final Offer -->
+        <div class="screen" id="screen24">
+            <div class="offer-section">
+                <div class="offer-title">
+                    TUDO QUE VOCÊ VAI RECEBER HOJE:
+                </div>
+
+                <div class="offer-list">
+                    <div class="offer-item">
+                        <span class="offer-check">✅</span>
+                        <div>
+                            <strong>Acesso ao Programa Calistenia Sexy</strong><br>
+                            <small style="color: #718096;">e Passo a Passo de como treinar.</small>
+                        </div>
+                    </div>
+
+                    <div class="offer-item">
+                        <span class="offer-check">✅</span>
+                        <div>
+                            <strong>TOP 10 ALIMENTOS PARA HIPERTROFIA</strong>
+                        </div>
+                    </div>
+
+                    <div class="offer-item">
+                        <span class="offer-check">✅</span>
+                        <div>
+                            <strong>Método Bumbum dos Sonhos</strong><br>
+                            <small style="color: #718096;"></small>
+                        </div>
+                    </div>
+                    
+                     <div class="offer-item">
+                        <span class="offer-check">✅</span>
+                        <div>
+                            <strong>VITAMINAS FITNESS PARA AUMENTAR O BUMBUM</strong><br>
+                            <small style="color: #718096;"></small>
+                        </div>
+                    </div>
+
+                    <div class="offer-item">
+                        <span class="offer-check">✅</span>
+                        <div>
+                            <strong>Suco Detox Sexy</strong><br>
+                            <small style="color: #718096;"></small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bonus-highlight">
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: bold; margin-bottom: 10px;">✅ VOCÊ RECEBE TODOS OS</div>
+                    <div style="font-size: 20px; font-weight: bold; color: #2d3748;">BÔNUS ACIMA HOJE!</div>
+                </div>
+
+                <div class="price-section">
+                    <div class="original-price">Valor Total: R$ 197</div>
+                    <div style="font-size: 22px; font-weight: bold; margin: 12px 0; color: #2d3748;">🤯 Por Apenas:</div>
+                    <div class="current-price">R$ 17<span style="font-size: 28px;">,00</span></div>
+                    <div class="price-note">
+                        O Segredo para Desinchar, Perder Medidas e Se Sentir Mais Linda em Poucos Dias!
+                    </div>
+                </div>
+
+                <button class="cta-button" style="font-size: 18px; padding: 20px 40px; margin: 20px 0;" onclick="window.open('https://pay.kiwify.com.br/mhRyIeY', '_blank')">
+                    Quero Minha Transformação Agora!😍
+                </button>
+
+                <div style="display: flex; justify-content: center; gap: 15px; margin: 20px 0; font-size: 12px; color: #718096; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center;">
+                        <span style="margin-right: 5px;">🛡️</span>
+                        Satisfação Garantida
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        <span style="margin-right: 5px;">🔒</span>
+                        Compra Segura
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        <span style="margin-right: 5px;">🔐</span>
+                        Privacidade Protegida
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin: 35px 0;">
+                    <div style="font-size: 20px; font-weight: bold; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 20px;">
+                        Quem Faz Tem Resultado 😍 👇
+                    </div>
+                    
+                    <div class="result-images">
+                        <img src="pics/f5.webp" alt="Resultados reais">
+                    </div>
+                </div>
+
+                <div class="guarantee-section">
+                    <div style="font-size: 52px; margin-bottom: 12px;">🏆</div>
+                    <div style="font-size: 20px; font-weight: bold; margin-bottom: 12px; color: #2d3748;">GARANTIA DE 30 DIAS</div>
+                    <div style="font-size: 14px; line-height: 1.7; color: #4a5568;">
+                        A compra deste material é totalmente sem risco para você.<br><br>
+                        Você tem 30 dias para testar tudo sem nenhum risco.
+Se não amar os resultados, eu devolvo 100% do seu dinheiro.
+Basta enviar um e-mail e pronto.
+O risco é totalmente meu.
+                    </div>
+                    <div style="margin-top: 18px; font-size: 14px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 700;">
+                        Basta enviar um e-mail para o suporte em<br>
+                        suportefleximidia@gmail.com
+                    </div>
+                </div>
+
+                <div class="testimonial-final">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <div style="font-weight: bold; margin-bottom: 5px; color: #2d3748;">Isabela Soares</div>
+                    <div style="font-size: 12px; color: #718096; margin-bottom: 10px;">São Paulo (SP) - Iniciou o programa em 18/02/2025</div>
+                    <div style="font-size: 14px; line-height: 1.6; margin-bottom: 15px; color: #4a5568;">
+                        Eu literalmente estou sem palavras! Olha isso aí gente! Foram 2 meses e meio seguindo sem errar, gente é incrível isso, não esperava, tô passada real! 😱😍
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <div style="flex: 1; height: 160px; background: #f7fafc; border-radius: 16px; position: relative; overflow: hidden;">
+                            <img src="pics/f6.webp" alt="Isabela Antes" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                            <div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 700;">ANTES</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-final">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <div style="font-weight: bold; margin-bottom: 5px; color: #2d3748;">Bruna Gonçalves</div>
+                    <div style="font-size: 12px; color: #718096; margin-bottom: 10px;">Itajaí (SC) - Iniciou o programa em 04/03/2025</div>
+                    <div style="font-size: 14px; line-height: 1.6; margin-bottom: 15px; color: #4a5568;">
+                        Só eu sei o quanto eu sofri tentando emagrecer. Isso aqui foi único eu jurava que era balela, mas tá aí o resultado, nunca pensei que conseguiria isso sem precisar pisar numa academia, isso aqui é divino kkkk 😍 👏
+                    </div>
+                    <div style="display: flex; gap: 5px;">
+                        <div style="flex: 1; height: 130px; background: #f7fafc; border-radius: 16px; overflow: hidden;">
+                            <img src="https://emagrecasemdieta.site/images/4" alt="Bruna 1" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 20px; padding: 20px; margin: 25px 0; text-align: center; box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);">
+                    <div style="font-size: 17px; font-weight: bold; margin-bottom: 12px;">Enquanto esta página estiver no ar</div>
+                    <div style="font-size: 20px; font-weight: bold;">Calistenia Sexy</div>
+                    <div style="font-size: 16px; margin: 12px 0;">Pagamento Único</div>
+                    <div style="font-size: 36px; font-weight: bold;">R$ 17,00</div>
+                    <div style="font-size: 14px; opacity: 0.9;">à vista</div>
+                </div>
+
+                <button class="cta-button" style="font-size: 18px; padding: 20px 40px; margin: 20px 0;" onclick="window.open('https://pay.kiwify.com.br/mhRyIeY', '_blank')">
+                    SIM! Quero Emagrecer com Calistenia Sexy! 😍
+                </button>
+
+                <div style="display: flex; justify-content: center; gap: 15px; margin: 20px 0; font-size: 12px; color: #718096; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center;">
+                        <span style="margin-right: 5px;">🛡️</span>
+                        Satisfação Garantida
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        <span style="margin-right: 5px;">🔒</span>
+                        Compra Segura
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        <span style="margin-right: 5px;">🔐</span>
+                        Privacidade Protegida
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentScreen = 1;
+        let totalScreens = 24;
+        let answers = {};
+        let selectedBenefits = [];
+        let currentWeight = 70;
+        let currentHeight = 170;
+        let goalWeight = 60;
+        let isDragging = false;
+        let dragType = '';
+        let dragOffsetX = 0;
+
+        function updateProgress() {
+            const progress = (currentScreen - 1) / (totalScreens - 1) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+        
+        function calculateAndDisplayIMC() {
+            const heightInMeters = currentHeight / 100;
+            if (heightInMeters === 0) return;
+
+            const imc = currentWeight / (heightInMeters * heightInMeters);
+            document.getElementById('imcValue').textContent = imc.toFixed(2);
+
+            document.querySelectorAll('.imc-label').forEach(el => el.classList.remove('active'));
+
+            let pointerPosition = 0;
+
+            if (imc < 18.5) {
+                document.getElementById('imcLabelUnderweight').classList.add('active');
+                pointerPosition = (imc / 18.5) * 15;
+            } else if (imc < 25) {
+                document.getElementById('imcLabelNormal').classList.add('active');
+                pointerPosition = 15 + ((imc - 18.5) / (24.9 - 18.5)) * 30;
+            } else if (imc < 30) {
+                document.getElementById('imcLabelOverweight').classList.add('active');
+                pointerPosition = 45 + ((imc - 25) / (29.9 - 25)) * 20;
+            } else {
+                document.getElementById('imcLabelObesity').classList.add('active');
+                pointerPosition = 65 + ((imc - 30) / (40 - 30)) * 35;
+            }
+            
+            pointerPosition = Math.max(2, Math.min(98, pointerPosition));
+
+            document.getElementById('imcPointer').style.left = pointerPosition + '%';
+            document.getElementById('imcPointerLabel').style.left = pointerPosition + '%';
+        }
+
+        function nextScreen() {
+            if (currentScreen < totalScreens) {
+                document.getElementById('screen' + currentScreen).classList.remove('active');
+                currentScreen++;
+                document.getElementById('screen' + currentScreen).classList.add('active');
+                updateProgress();
+                
+                const name = document.getElementById('nameInput').value || 'Nome';
+                
+                if (document.getElementById('userName')) {
+                    document.getElementById('userName').textContent = name;
+                }
+                if (document.getElementById('userNameAlert')) {
+                    document.getElementById('userNameAlert').textContent = name;
+                }
+                if (document.getElementById('userName2')) {
+                    document.getElementById('userName2').textContent = name;
+                }
+                
+                if (currentScreen === 21) {
+                    calculateAndDisplayIMC();
+                }
+
+                if (currentScreen === 19) {
+                    startLoading(1);
+                }
+                if (currentScreen === 20) {
+                    startLoading(2);
+                }
+                
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function selectOption(element, category, value) {
+            const siblings = element.parentNode.children;
+            for (let sibling of siblings) {
+                sibling.classList.remove('selected');
+            }
+            element.classList.add('selected');
+            answers[category] = value;
+            
+            setTimeout(() => {
+                nextScreen();
+            }, 400);
+        }
+
+        function toggleCheckbox(element, value) {
+            const checkbox = element.querySelector('.checkbox');
+            const isSelected = element.classList.contains('selected');
+            
+            if (isSelected) {
+                element.classList.remove('selected');
+                checkbox.classList.remove('checked');
+                selectedBenefits = selectedBenefits.filter(b => b !== value);
+            } else {
+                element.classList.add('selected');
+                checkbox.classList.add('checked');
+                selectedBenefits.push(value);
+            }
+            
+            const continueButton = document.getElementById('benefitsButton');
+            continueButton.disabled = selectedBenefits.length === 0;
+        }
+
+        document.getElementById('nameInput').addEventListener('input', function() {
+            const nameButton = document.getElementById('nameButton');
+            nameButton.disabled = this.value.trim().length === 0;
+        });
+
+        function switchUnit(unit, element) {
+            const siblings = element.parentNode.children;
+            for (let sibling of siblings) {
+                sibling.classList.remove('active');
+            }
+            element.classList.add('active');
+            
+            const valueDisplay = document.getElementById('weightValue');
+            if (unit === 'kg') {
+                valueDisplay.innerHTML = currentWeight + '<span style="font-size: 28px;">kg</span>';
+            } else {
+                const lbs = Math.round(currentWeight * 2.20462);
+                valueDisplay.innerHTML = lbs + '<span style="font-size: 28px;">lb</span>';
+            }
+        }
+
+        function switchHeightUnit(unit, element) {
+            const siblings = element.parentNode.children;
+            for (let sibling of siblings) {
+                sibling.classList.remove('active');
+            }
+            element.classList.add('active');
+            
+            const valueDisplay = document.getElementById('heightValue');
+            if (unit === 'cm') {
+                valueDisplay.innerHTML = currentHeight + '<span style="font-size: 28px;">cm</span>';
+            } else {
+                const inches = Math.round(currentHeight / 2.54);
+                valueDisplay.innerHTML = inches + '<span style="font-size: 28px;">pol</span>';
+            }
+        }
+
+        function switchGoalUnit(unit, element) {
+            const siblings = element.parentNode.children;
+            for (let sibling of siblings) {
+                sibling.classList.remove('active');
+            }
+            element.classList.add('active');
+            
+            const valueDisplay = document.getElementById('goalValue');
+            if (unit === 'kg') {
+                valueDisplay.innerHTML = goalWeight + '<span style="font-size: 28px;">kg</span>';
+            } else {
+                const lbs = Math.round(goalWeight * 2.20462);
+                valueDisplay.innerHTML = lbs + '<span style="font-size: 28px;">lb</span>';
+            }
+        }
+
+        function startDrag(event, type) {
+            isDragging = true;
+            dragType = type;
+            event.preventDefault();
+            
+            const slider = document.getElementById(dragType + 'Slider');
+            const thumb = slider.querySelector('.slider-thumb');
+            const rect = thumb.getBoundingClientRect();
+            const clientX = event.clientX || (event.touches && event.touches[0].clientX);
+            dragOffsetX = clientX - rect.left - (rect.width / 2);
+
+            document.addEventListener('mousemove', handleDrag);
+            document.addEventListener('mouseup', stopDrag);
+            document.addEventListener('touchmove', handleDrag, { passive: false });
+            document.addEventListener('touchend', stopDrag);
+        }
+
+        function handleDrag(event) {
+            if (!isDragging) return;
+            event.preventDefault();
+
+            const slider = document.getElementById(dragType + 'Slider');
+            const rect = slider.getBoundingClientRect();
+            const clientX = event.clientX || (event.touches && event.touches[0].clientX);
+            let x = clientX - rect.left - dragOffsetX;
+            
+            let percentage = (x / rect.width) * 100;
+            percentage = Math.max(0, Math.min(100, percentage));
+            
+            const thumb = slider.querySelector('.slider-thumb');
+            const fill = slider.querySelector('.slider-fill');
+            
+            thumb.style.left = `calc(${percentage}% - 14px)`;
+            fill.style.width = percentage + '%';
+            
+            if (dragType === 'weight') {
+                currentWeight = Math.round(40 + (percentage / 100) * (150 - 40));
+                const unit = document.querySelector('#screen15 .unit-button.active').textContent;
+                const valueDisplay = document.getElementById('weightValue');
+                if (unit === 'kg') {
+                    valueDisplay.innerHTML = currentWeight + '<span style="font-size: 28px;">kg</span>';
+                } else {
+                    const lbs = Math.round(currentWeight * 2.20462);
+                    valueDisplay.innerHTML = lbs + '<span style="font-size: 28px;">lb</span>';
+                }
+            } else if (dragType === 'height') {
+                currentHeight = Math.round(140 + (percentage / 100) * (210 - 140));
+                const unit = document.querySelector('#screen16 .unit-button.active').textContent;
+                const valueDisplay = document.getElementById('heightValue');
+                if (unit === 'cm') {
+                    valueDisplay.innerHTML = currentHeight + '<span style="font-size: 28px;">cm</span>';
+                } else {
+                    const inches = Math.round(currentHeight / 2.54);
+                    valueDisplay.innerHTML = inches + '<span style="font-size: 28px;">pol</span>';
+                }
+            } else if (dragType === 'goal') {
+                goalWeight = Math.round(35 + (percentage / 100) * (120 - 35));
+                const unit = document.querySelector('#screen17 .unit-button.active').textContent;
+                const valueDisplay = document.getElementById('goalValue');
+                if (unit === 'kg') {
+                    valueDisplay.innerHTML = goalWeight + '<span style="font-size: 28px;">kg</span>';
+                } else {
+                    const lbs = Math.round(goalWeight * 2.20462);
+                    valueDisplay.innerHTML = lbs + '<span style="font-size: 28px;">lb</span>';
+                }
+            }
+        }
+
+        function stopDrag() {
+            isDragging = false;
+            document.removeEventListener('mousemove', handleDrag);
+            document.removeEventListener('mouseup', stopDrag);
+            document.removeEventListener('touchmove', handleDrag);
+            document.removeEventListener('touchend', stopDrag);
+        }
+
+        function startLoading(screenNum) {
+            let progress = 0;
+            const fillElement = document.getElementById('loadingFill' + screenNum);
+            const percentElement = document.getElementById('loadingPercent' + screenNum);
+            
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        nextScreen();
+                    }, 800);
+                }
+                
+                fillElement.style.width = progress + '%';
+                percentElement.textContent = Math.round(progress) + '%';
+            }, 200);
+        }
+
+        updateProgress();
+    </script>
+    
+   
+
+</body></html>
